@@ -1,0 +1,22 @@
+{
+  "name": "astra-nexus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Astra Nexus - Space operations & orbital management system",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "@fontsource-variable/saira": "^5.3.1",
+    "mongoose": "^9.13.6",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
