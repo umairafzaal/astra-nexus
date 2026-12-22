@@ -34,6 +34,9 @@ export default function Navbar() {
           ))}
         </nav>
         <Clock label="UTC" timeZone="UTC" />
+        <button type="button" onClick={() => fetch("/api/login", { method: "DELETE" }).then(() => window.location.assign("/login"))}>
+          🔒 Lock
+        </button>
       </div>
     </header>
   );

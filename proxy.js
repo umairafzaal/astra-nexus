@@ -1,15 +1,21 @@
 import { NextResponse } from "next/server";
 import { corsHeaders } from "@/middlewares/cors";
+import { COOKIE, validToken } from "@/lib/session";
 
-// GLOBAL MIDDLEWARE
-// Next.js 16 renamed the file "middleware.js" to "proxy.js". It is the same
-// thing: this runs before every request that matches the config below.
+// Runs before every page and API call. Without a valid login nothing opens.
 export function proxy(request) {
-  const headers = corsHeaders(request.headers.get("origin"));
+  const { pathname } = request.nextUrl;
+  const api = pathname.startsWith("/api/");
+  const headers = api ? corsHeaders(request.headers.get("origin")) : {};
 
-  // Browsers send OPTIONS first to ask "am I allowed?"
-  if (request.method === "OPTIONS") {
-    return new NextResponse(null, { status: 204, headers });
+  if (request.method === "OPTIONS") return new NextResponse(null, { status: 204, headers });
+
+  const open = pathname === "/login" || pathname === "/api/login";
+  if (!open && !validToken(request.cookies.get(COOKIE)?.value)) {
+    if (api) {
+      return NextResponse.json({ success: false, message: "Access denied. Please log in." }, { status: 401, headers });
+    }
+    return NextResponse.redirect(new URL("/login", request.url));
   }
 
   const response = NextResponse.next();
@@ -17,4 +23,4 @@ export function proxy(request) {
   return response;
 }
 
-export const config = { matcher: "/api/:path*" };
+export const config = { matcher: ["/((?!_next/static|_next/image|icon.svg).*)"] };

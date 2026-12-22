@@ -1,0 +1,24 @@
+.screen { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem; overflow: auto;
+  background: radial-gradient(circle at center, #0b1f1a, #020507 70%); color: #c9ffe8; font-family: monospace; text-align: center; }
+.vault { width: min(100%, 24rem); display: grid; gap: .9rem; padding: 2rem; border: 1px solid #1f7a5a; border-radius: 12px;
+  background: #06110e; box-shadow: 0 0 45px #10b98155; }
+.lock { font-size: 3.5rem; }
+.tag { color: #ff6b6b; letter-spacing: .15em; animation: blink 1.6s infinite; }
+.vault input, .vault button { padding: .8rem; border-radius: 6px; border: 1px solid #1f7a5a; font: inherit; text-align: center; }
+.vault input { background: #020806; color: #7df0c0; letter-spacing: .2em; }
+.vault button { background: #10b981; color: #02140d; font-weight: bold; cursor: pointer; }
+.error { color: #ff6b6b; min-height: 2.5em; }
+.open { border-color: #7df0c0; box-shadow: 0 0 80px #10b981; }
+@keyframes blink { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .tag { animation: none; } }
+.rain { position: fixed; inset: 0; opacity: .35; pointer-events: none; }
+.vault { position: relative; }
+.lock { justify-self: center; width: 6rem; height: 6rem; display: grid; place-items: center; border-radius: 50%;
+  border: 2px dashed #10b981; animation: spin 12s linear infinite; }
+.boot { min-height: 6.5em; margin: 0; text-align: left; white-space: pre-wrap; font: inherit; color: #7df0c0; }
+.denied { border-color: #ff4d4d; box-shadow: 0 0 60px #ff4d4d88; animation: shake .45s; }
+.open .lock { animation: grow .8s ease-out forwards; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes grow { to { transform: scale(1.35) rotate(360deg); border-style: solid; } }
+@keyframes shake { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+@media (prefers-reduced-motion: reduce) { .lock, .denied, .open .lock { animation: none; } }
